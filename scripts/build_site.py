@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "scripts"))
-from templates import APP_JS, ICONS, STYLE_CSS  # noqa: E402
+from templates import APP_JS, FEED_XSL, ICONS, SITEMAP_XSL, STYLE_CSS  # noqa: E402
 
 CONFIG_PATH = ROOT_DIR / "affiliate.config.json"
 SNAPSHOT_PATH = ROOT_DIR / "data" / "snapshot.json"
@@ -872,11 +872,13 @@ def write_seo_files(base_url: str, now_bj: dt.datetime, epic: dict, steam: list[
         for u, prio, freq in urls
     )
     sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="assets/sitemap.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {sitemap_items}
 </urlset>
 """
     (DIST_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    (DIST_DIR / "assets" / "sitemap.xsl").write_text(SITEMAP_XSL.strip(), encoding="utf-8")
 
     robots_txt = f"User-agent: *\nAllow: /\nSitemap: {root_prefix}/sitemap.xml\n"
     (DIST_DIR / "robots.txt").write_text(robots_txt, encoding="utf-8")
@@ -904,6 +906,7 @@ def write_seo_files(base_url: str, now_bj: dt.datetime, epic: dict, steam: list[
     </item>"""
         )
     rss_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="assets/feed.xsl"?>
 <rss version="2.0">
   <channel>
     <title>喜加一与史低雷达 - 每日免费游戏与 Steam 骨折速报</title>
@@ -916,6 +919,7 @@ def write_seo_files(base_url: str, now_bj: dt.datetime, epic: dict, steam: list[
 </rss>
 """
     (DIST_DIR / "feed.xml").write_text(rss_xml, encoding="utf-8")
+    (DIST_DIR / "assets" / "feed.xsl").write_text(FEED_XSL.strip(), encoding="utf-8")
 
 
 def main() -> None:
