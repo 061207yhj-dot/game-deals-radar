@@ -1,0 +1,55 @@
+{
+  "site": {
+    "brand_name": "喜加一与史低雷达",
+    "tagline": "每日自动追踪 Epic 免费喜加一与 Steam 国区骨折好价",
+    "base_url": "",
+    "icp_or_notice": "本站由 GitHub Actions 每日定时自动聚合官方公开价格，所有商标归各游戏发行商所有。"
+  },
+  "key_store_affiliate": {
+    "enabled": false,
+    "button_label": "搜全网低价激活码",
+    "partner_name": "正版 Key 特惠",
+    "url_template": ""
+  },
+  "accelerator_affiliate": {
+    "enabled": false,
+    "provider_name": "游戏加速器专属福利",
+    "headline": "Epic 领游戏转圈打不开 / Steam 社区报错 118？",
+    "subtext": "使用专属兑换口令可免费领取加速时长，低延迟联机不掉线",
+    "promo_code": "",
+    "button_label": "免费领加速时长",
+    "url": ""
+  },
+  "netdisk_pack_affiliate": {
+    "enabled": false,
+    "title": "PC 玩家装机必备开源工具箱（免费高速下载）",
+    "description": "含 Watt Toolkit (原 Steam++) 社区加速、DirectX / VC++ 运行库合集、开源无损帧率放大与存档备份工具。",
+    "button_label": "夸克网盘免费转存",
+    "badge": "免费开源合集",
+    "url": ""
+  },
+  "hardware_gear_deals": {
+    "enabled": false,
+    "section_title": "学生党高性价比游戏外设好价榜",
+    "items": [
+      {
+        "title": "霍尔摇杆无线双模游戏手柄（PC / Steam / Switch 通用）",
+        "price_hint": "百元档爆款",
+        "reason": "双人成行 / 艾尔登法环 / 动作游戏刚需，零死区不漂移",
+        "url": ""
+      },
+      {
+        "title": "PCIe 4.0 NVMe M.2 高速固态硬盘 1TB / 2TB",
+        "price_hint": "游戏扩容刚需",
+        "reason": "3A 大作动辄 100GB+，笔记本加装满速读盘秒进图",
+        "url": ""
+      },
+      {
+        "title": "27 英寸 2K 180Hz Fast-IPS 高刷电竞显示器",
+        "price_hint": "宿舍桌面升级",
+        "reason": "告别笔记本小屏，FPS 与 3A 画面帧率双拉满",
+        "url": ""
+      }
+    ]
+  }
+}
