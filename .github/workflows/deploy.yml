@@ -1,0 +1,49 @@
+name: Daily Auto-Update Game Deals & Deploy Pages
+
+on:
+  schedule:
+    # 每天北京时间 08:18 和 20:18 自动抓取最新 Epic 喜加一与 Steam 史低并重新发布网页
+    - cron: '18 0,12 * * *'
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch live game deals & build static SEO site
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/build_site.py
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
