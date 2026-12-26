@@ -1070,3 +1070,140 @@ ICONS = {
     "bolt": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>',
     "key": '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
 }
+
+FEED_XSL = r"""<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+  <xsl:template match="/">
+    <html lang="zh-CN">
+      <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title><xsl:value-of select="/rss/channel/title"/> - RSS 订阅源</title>
+        <style>
+          body { margin: 0; background: #0b0e13; color: #ebf0f7; font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; }
+          .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 60px; }
+          .banner { background: #121720; border: 1px solid #2e3d52; border-radius: 12px; padding: 20px 22px; margin-bottom: 24px; }
+          .banner h1 { margin: 0 0 8px; font-size: 1.45rem; }
+          .banner p { margin: 0 0 14px; color: #98a7bc; font-size: 0.92rem; }
+          .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+          .btn { display: inline-block; padding: 8px 14px; border-radius: 7px; font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer; border: none; font-family: inherit; }
+          .btn-primary { background: #9af24b; color: #091402; }
+          .btn-ghost { background: #18202c; color: #ebf0f7; border: 1px solid #2e3d52; }
+          .feed-url { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; color: #58b4ff; background: #0f131b; border: 1px solid #202a38; padding: 6px 10px; border-radius: 6px; word-break: break-all; }
+          .list { display: flex; flex-direction: column; gap: 12px; }
+          .item { background: #121720; border: 1px solid #202a38; border-radius: 10px; padding: 15px 18px; }
+          .item h2 { margin: 0 0 6px; font-size: 1.02rem; }
+          .item h2 a { color: #ebf0f7; text-decoration: none; }
+          .item h2 a:hover { color: #9af24b; }
+          .item p { margin: 0; color: #98a7bc; font-size: 0.88rem; }
+          .meta { margin-top: 8px; font-size: 0.78rem; color: #6e7f96; }
+        </style>
+      </head>
+      <body>
+        <div class="wrap">
+          <div class="banner">
+            <h1><xsl:value-of select="/rss/channel/title"/></h1>
+            <p>这是标准 RSS 2.0 订阅源（不是乱码，也不会影响阅读器抓取）。你可以把当前网址复制到 Follow、Feedly、Inoreader 或微信/QQ 机器人里，实现每天自动推送免费喜加一。</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="./index.html">返回网站首页</a>
+              <button class="btn btn-ghost" type="button" id="copy-rss-btn">复制本页 RSS 订阅地址</button>
+              <span class="feed-url"><xsl:value-of select="/rss/channel/link"/>feed.xml</span>
+            </div>
+          </div>
+          <div class="list">
+            <xsl:for-each select="/rss/channel/item">
+              <article class="item">
+                <h2>
+                  <a target="_blank" rel="noopener">
+                    <xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute>
+                    <xsl:value-of select="title"/>
+                  </a>
+                </h2>
+                <p><xsl:value-of select="description"/></p>
+                <div class="meta">同步时间：<xsl:value-of select="pubDate"/></div>
+              </article>
+            </xsl:for-each>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var btn = document.getElementById('copy-rss-btn');
+            if (!btn) return;
+            btn.addEventListener('click', function () {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                btn.textContent = '已复制 RSS 地址';
+              });
+            });
+          })();
+        </script>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
+"""
+
+SITEMAP_XSL = r"""<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+  <xsl:template match="/">
+    <html lang="zh-CN">
+      <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>网站站点地图 (Sitemap) - 喜加一与史低雷达</title>
+        <style>
+          body { margin: 0; background: #0b0e13; color: #ebf0f7; font-family: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.6; }
+          .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 60px; }
+          .banner { background: #121720; border: 1px solid #2e3d52; border-radius: 12px; padding: 20px 22px; margin-bottom: 22px; }
+          .banner h1 { margin: 0 0 8px; font-size: 1.4rem; }
+          .banner p { margin: 0 0 14px; color: #98a7bc; font-size: 0.92rem; }
+          .btn { display: inline-block; padding: 8px 14px; border-radius: 7px; font-size: 0.86rem; font-weight: 700; text-decoration: none; background: #9af24b; color: #091402; }
+          table { width: 100%; border-collapse: collapse; background: #121720; border: 1px solid #202a38; border-radius: 10px; overflow: hidden; }
+          th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #202a38; font-size: 0.9rem; }
+          th { background: #18202c; color: #98a7bc; font-weight: 600; }
+          td a { color: #58b4ff; text-decoration: none; word-break: break-all; }
+          td a:hover { text-decoration: underline; }
+          .num { font-variant-numeric: tabular-nums; color: #9af24b; font-weight: 600; }
+        </style>
+      </head>
+      <body>
+        <div class="wrap">
+          <div class="banner">
+            <h1>站点地图 (XML Sitemap)</h1>
+            <p>本文件供必应（Bing）、Google 等搜索引擎爬虫自动发现和收录全站页面。当前共收录 <strong class="num"><xsl:value-of select="count(sm:urlset/sm:url)"/></strong> 个核心入口。</p>
+            <a class="btn" href="./index.html">返回网站首页</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>页面地址 (URL)</th>
+                <th>更新频率</th>
+                <th>权重</th>
+                <th>最后同步日期</th>
+              </tr>
+            </thead>
+            <tbody>
+              <xsl:for-each select="sm:urlset/sm:url">
+                <tr>
+                  <td>
+                    <a>
+                      <xsl:attribute name="href"><xsl:value-of select="sm:loc"/></xsl:attribute>
+                      <xsl:value-of select="sm:loc"/>
+                    </a>
+                  </td>
+                  <td><xsl:value-of select="sm:changefreq"/></td>
+                  <td class="num"><xsl:value-of select="sm:priority"/></td>
+                  <td class="num"><xsl:value-of select="sm:lastmod"/></td>
+                </tr>
+              </xsl:for-each>
+            </tbody>
+          </table>
+        </div>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
+"""
